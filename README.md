@@ -1,5 +1,7 @@
 ﻿# SSHExplorer
 
+Created using Claude Code.
+
 Browse SSH servers in Windows File Explorer. An `sshe://` link opens the server's files at
 `\\sshe\user@host\…`, as an ordinary folder.
 
