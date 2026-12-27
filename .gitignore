@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+*.user
+
+# The test server's image, disk, keys and password stay local.
+vm/*
+!vm/setup-vm.ps1
+!vm/start-vm.ps1
+!vm/stop-vm.ps1
+!vm/user-data.template

@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.ServiceProcess" />
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
+    <ProjectReference Include="..\..\src\App\App.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,49 @@
+#include <windows.h>
+#include "resource.h"
+
+IDD_PERMISSIONS DIALOGEX 0, 0, 227, 215
+STYLE DS_SHELLFONT | WS_CHILD | WS_DISABLED | WS_CAPTION
+CAPTION "Permissions"
+FONT 8, "MS Shell Dlg 2"
+BEGIN
+    LTEXT       "Owner (UID)", -1, 7, 9, 60, 9
+    LTEXT       "", IDC_OWNER, 72, 9, 140, 9
+    LTEXT       "Group (GID)", -1, 7, 22, 60, 9
+    LTEXT       "", IDC_GROUP, 72, 22, 140, 9
+
+    LTEXT       "Read", -1, 75, 40, 35, 9
+    LTEXT       "Write", -1, 115, 40, 35, 9
+    LTEXT       "Execute", -1, 155, 40, 40, 9
+    LTEXT       "Owner", -1, 7, 54, 60, 9
+    AUTOCHECKBOX "", IDC_BIT0 + 8, 79, 53, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 7, 119, 53, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 6, 163, 53, 12, 11, WS_TABSTOP
+    LTEXT       "Group", -1, 7, 68, 60, 9
+    AUTOCHECKBOX "", IDC_BIT0 + 5, 79, 67, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 4, 119, 67, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 3, 163, 67, 12, 11, WS_TABSTOP
+    LTEXT       "Others", -1, 7, 82, 60, 9
+    AUTOCHECKBOX "", IDC_BIT0 + 2, 79, 81, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 1, 119, 81, 12, 11, WS_TABSTOP
+    AUTOCHECKBOX "", IDC_BIT0 + 0, 163, 81, 12, 11, WS_TABSTOP
+
+    LTEXT       "Special", -1, 7, 101, 60, 9
+    AUTOCHECKBOX "Set UID", IDC_BIT0 + 11, 75, 100, 45, 11, WS_TABSTOP
+    AUTOCHECKBOX "Set GID", IDC_BIT0 + 10, 122, 100, 45, 11, WS_TABSTOP
+    AUTOCHECKBOX "Sticky", IDC_BIT0 + 9, 169, 100, 45, 11, WS_TABSTOP
+
+    LTEXT       "&Octal", -1, 7, 120, 60, 9
+    EDITTEXT    IDC_OCTAL, 75, 118, 45, 13, ES_AUTOHSCROLL
+
+    LTEXT       "", IDC_SYMBOLS, 128, 120, 90, 9
+
+    LTEXT       "Set to", -1, 7, 139, 60, 9
+    PUSHBUTTON  "644", IDC_PRESET0 + 0, 75, 136, 27, 14
+    PUSHBUTTON  "755", IDC_PRESET0 + 1, 104, 136, 27, 14
+    PUSHBUTTON  "600", IDC_PRESET0 + 2, 133, 136, 27, 14
+    PUSHBUTTON  "700", IDC_PRESET0 + 3, 162, 136, 27, 14
+    PUSHBUTTON  "&Reset", IDC_RESET, 191, 136, 30, 14
+
+    AUTOCHECKBOX "&Apply to everything inside", IDC_RECURSIVE, 7, 158, 210, 11, WS_TABSTOP
+    LTEXT       "", IDC_STATUS, 7, 174, 213, 36
+END

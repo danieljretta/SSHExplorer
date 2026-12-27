@@ -1,0 +1,29 @@
+#cloud-config
+# The test server's first boot. setup-vm.ps1 fills in {{PUBLIC_KEY}} and {{PASSWORD}}.
+disable_root: false
+ssh_deletekeys: false
+ssh_pwauth: true
+users:
+  - name: test
+    shell: /bin/sh
+    lock_passwd: false
+    ssh_authorized_keys:
+      - {{PUBLIC_KEY}}
+  - name: root
+    ssh_authorized_keys:
+      - {{PUBLIC_KEY}}
+chpasswd:
+  expire: false
+  users:
+    - name: test
+      password: {{PASSWORD}}
+      type: text
+packages:
+  - openssh-server-pam
+  - putty
+runcmd:
+  - [ sh, -c, "grep -q '^PerSourcePenalties' /etc/ssh/sshd_config || echo 'PerSourcePenalties no' >> /etc/ssh/sshd_config; rc-service sshd reload" ]
+  - [ sh, -c, "sed -i 's/^root:![^:]*:/root:*:/' /etc/shadow" ]
+  - [ sh, -c, "printf 'login as: test\nSSHExplorer password sign-in, user: test\n' > /etc/ssh/sshe-banner" ]
+  - [ sh, -c, "printf 'Port 2223\nHostKey /etc/ssh/ssh_host_ed25519_key\nUsePAM yes\nPasswordAuthentication yes\nKbdInteractiveAuthentication yes\nBanner /etc/ssh/sshe-banner\nPidFile /run/sshd-test.pid\nSubsystem sftp internal-sftp\n' > /etc/ssh/sshd_config_test" ]
+  - [ sh, -c, "printf '#!/sbin/openrc-run\ncommand=/usr/sbin/sshd.pam\ncommand_args=\"-f /etc/ssh/sshd_config_test\"\npidfile=/run/sshd-test.pid\n' > /etc/init.d/sshd-test; chmod +x /etc/init.d/sshd-test; rc-update add sshd-test default; rc-service sshd-test start" ]

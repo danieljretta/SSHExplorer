@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SSHExplorer</AssemblyName>
+    <RootNamespace>SSHExplorer.App</RootNamespace>
+    <Product>SSHExplorer</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>embedded</DebugType>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
+    <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <ProjectReference Include="..\FileSystem\FileSystem.csproj" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ServiceProcess" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <!-- What the exe installs. Fetch and build these first: see build.ps1. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\dist\payload\winfsp.msi" LogicalName="winfsp.msi" Condition="Exists('..\..\dist\payload\winfsp.msi')" />
+    <EmbeddedResource Include="..\..\dist\shell\x64\SSHExplorer.Shell.dll" LogicalName="SSHExplorer.Shell.x64.dll" Condition="Exists('..\..\dist\shell\x64\SSHExplorer.Shell.dll')" />
+    <EmbeddedResource Include="..\..\dist\shell\arm64\SSHExplorer.Shell.dll" LogicalName="SSHExplorer.Shell.arm64.dll" Condition="Exists('..\..\dist\shell\arm64\SSHExplorer.Shell.dll')" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Remove="Styles.xaml" />
+    <EmbeddedResource Include="Styles.xaml" LogicalName="SSHExplorer.App.Styles.xaml" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="SSHExplorer.App.Notices.md" />
+  </ItemGroup>
+</Project>

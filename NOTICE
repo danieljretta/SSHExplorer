@@ -1,0 +1,8 @@
+SSHExplorer
+Copyright (C) 2026 Daniel Retta, Apache License 2.0
+
+This product uses WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos
+https://github.com/winfsp/winfsp (GPLv3 with the FLOSS exception)
+
+It also uses SSH.NET, SshNet.Agent, BouncyCastle, Costura and the .NET libraries, all under the MIT License.
+See THIRD-PARTY-NOTICES.md.
